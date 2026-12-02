@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vaasa International Talents · Sampurna Pal's learning journal</title>
+  <meta name="description" content="A map of my Vaasa International Talents Round 7 programme: ten stops across Vaasa, with notes, slides and reflections.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="sheet" aria-label="Map of the programme in Vaasa">
+    <div class="neatline">
+      <div id="map" role="application" aria-label="Map of Vaasa with the ten programme stops"></div>
+      <div class="ticks" aria-hidden="true"></div>
+    </div>
+    <div class="title-block" aria-hidden="true">
+      <span class="tb-place">Vaasa</span>
+      <span class="tb-meta">VIT Round 7 · Sep–Dec 2026</span>
+    </div>
+  </main>
+
+  <aside class="margin" id="margin" aria-live="polite">
+    <section class="legend" id="legend" aria-labelledby="journal-title">
+      <header class="masthead">
+        <h1 id="journal-title"></h1>
+        <p class="sub" id="journal-sub"></p>
+        <p class="intro" id="journal-intro"></p>
+      </header>
+      <h2 class="legend-h">Legend</h2>
+      <ol class="stops" id="stops"></ol>
+      <div id="closing"></div>
+      <p class="colophon">Notes, photos and route by <span id="author"></span>. Map data © OpenStreetMap contributors, style © OpenTopoMap.</p>
+    </section>
+    <article class="entry" id="entry" hidden></article>
+  </aside>
+
+  <dialog class="viewer" id="viewer" aria-label="Photo">
+    <figure id="viewer-fig">
+      <figcaption id="viewer-cap"></figcaption>
+    </figure>
+    <form method="dialog"><button class="viewer-close" aria-label="Close photo">Close</button></form>
+  </dialog>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="entries.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
