@@ -6,11 +6,10 @@ window.JOURNAL = {
   author: "Sampurna Pal",
   intro:
     "Ten stops across Vaasa between September and December: five competence sessions hosted by five different universities, a VR job interview, group coaching, and two company visits. One of them, at Danfoss, I helped host. Each point on the map opens what happened there, the notes I took on the day, and what I am taking with me.",
-  closing: "", // your overall reflection on the programme
+  closing: "Looking back, the programme gave me a vocabulary for things I was already living. I can now describe how I work (Influence and Steadiness), what I bring as someone with many interests, and how Finnish working life runs on trust and independence.\n\nThe most useful thing was the change from knowing advice to using it: a shorter, measurable CV, a pitch that starts with what I can contribute, answers built on situation, action and result, and a network I build before I need it. Ending the autumn by hosting a visit at Danfoss showed me how far I had come, from participant to someone others could learn from. That is the habit I want to keep: keep learning, and help the next person become visible.",
   stops: [
     {
       id: "kick-off",
-      label: [10, 14], // where the number sits next to the map point (px)
       date: "2026-09-16",
       when: "Wed 16 Sep · 15:45–19:00",
       title: "Kick-off",
@@ -21,7 +20,7 @@ window.JOURNAL = {
         "The programme started with greetings from the City of Vaasa, an overview of the region, alumni stories and the practicalities of the autumn: five Wednesday sessions, coaching, company visits, and a learning journal to keep throughout.",
       notes: [],
       takeaways: [],
-      reflection: "",
+      reflection: "I arrived at the kick-off mostly curious. I knew the programme was about working life in Finland, but not much more. What stayed with me from the evening was the structure: five sessions at five different universities, coaching, company visits, and a journal to keep. It made the autumn feel like a route rather than a course, and that is part of why I chose to tell it as a map.\n\nSeeing so many international students in one room, all trying to find a way into Finnish working life, also made the challenge feel shared instead of personal.",
       prompt: "What did you expect from the programme on the first evening, and who did you meet?",
       photos: [
         { src: "photos/5269.jpg", alt: "Projected kick-off title slide: Programme kick-off, 16 September 2026" },
@@ -32,7 +31,6 @@ window.JOURNAL = {
     },
     {
       id: "session-1",
-      label: [-21, 0], // where the number sits next to the map point (px)
       date: "2026-09-23",
       when: "Wed 23 Sep · Session 1",
       title: "Know yourself",
@@ -53,7 +51,7 @@ window.JOURNAL = {
       takeaways: [
         "My one concrete well-being action for the week: dance in the shower and play shower songs."
       ],
-      reflection: "",
+      reflection: "Scoring myself Influence 5 and Steadiness 5, with Dominance and Compliance at 2, put words to something I already felt: I work best through people, and I like a calm, steady pace. Watching Jan act out 'compliance' made it obvious how differently each style reacts in the same meeting, which is useful when I work in mixed teams.\n\nMelina's part was more personal for me. Naming my mood as a 'weather report' was easier than I expected. I was honest that language had made belonging in Vaasa harder at first. What helps me is having choices, like picking my own courses. My well-being action for the week was small on purpose: dancing in the shower and playing my shower songs. Keeping it small is what made it doable.",
       prompt: "What did the Influence/Steadiness result tell you about how you work with others? Did the shower dancing happen?",
       scores: { Dominance: 2, Influence: 5, Steadiness: 5, Compliance: 2 },
       photos: [
@@ -65,7 +63,6 @@ window.JOURNAL = {
     },
     {
       id: "session-2",
-      label: [-21, 6], // where the number sits next to the map point (px)
       date: "2026-09-30",
       when: "Wed 30 Sep · Session 2",
       title: "Working life culture in Finland",
@@ -79,7 +76,7 @@ window.JOURNAL = {
         "The Nordic playbook: trust, low hierarchy, equality, work-life balance, independence."
       ],
       takeaways: [],
-      reflection: "",
+      reflection: "This session explained some of the things I had noticed but could not name. The 'Nordic playbook' of trust, low hierarchy, equality, work-life balance and independence describes what I see around me: people are trusted to manage their own work, and titles matter less than what you actually do.\n\nThe question of why a small country has companies like Wärtsilä stayed with me. The answer, a global outlook plus steady investment in education, innovation and technology, also tells me what kind of employee these companies value: someone who keeps learning and thinks beyond Finland.",
       prompt: "Which of the 'top 10 surprises' have you already met at Danfoss or at university?",
       photos: [
         { src: "photos/5371.jpg", alt: "Slide: Nokia as an example, from paper mill to mobile phones" },
@@ -90,12 +87,11 @@ window.JOURNAL = {
     },
     {
       id: "session-3",
-      label: [10, 8], // where the number sits next to the map point (px)
       date: "2026-10-07",
       when: "Wed 7 Oct · Session 3",
       title: "Multipotentiality and self-pitch",
       venue: "Novia University of Applied Sciences",
-      at: [63.10562, 21.59545],
+      at: [63.10380, 21.59980],
       people: ["Kajsa From, Novia", "Reza Jalalian, VIT alumnus"],
       happened:
         "Kajsa introduced multipotentiality: people who thrive on variety rather than one true calling. We mapped our own mix of interests and skills, then built a self-pitch. Reza showed how a generalist sells that mix in a CV, from responsibility to achievement.",
@@ -110,7 +106,7 @@ window.JOURNAL = {
         "To read: the da Vinci book Reza mentioned (something about trust)."
       ],
       takeaways: ["Write my own 30-second self-pitch using the five-question structure."],
-      reflection: "",
+      reflection: "This was the session where I felt most seen. I have always had many interests, and I used to worry that it looks unfocused. Kajsa's idea that a multipotentialite thrives on variety rather than one true calling turned that worry into something I can describe as a strength.\n\nThe practical part was even more useful: a pitch is about how I can help the employer and why I am relevant, not my whole background. I learned that education does not have to come first, because it is already in the CV. My task now is to find my unique selling point, put a real hook in my LinkedIn summary, and keep the skills I list tied to the role I want.",
       prompt: "Write your 30-second pitch here. Which of your interests surprised you when you mapped them together?",
       photos: [
         { src: "photos/5425.jpg", alt: "Slide: superpowers of multipotentialites: idea synthesis, rapid learning, flexibility" },
@@ -126,12 +122,11 @@ window.JOURNAL = {
     },
     {
       id: "session-4",
-      label: [-4, -12], // where the number sits next to the map point (px)
       date: "2026-10-21",
       when: "Wed 21 Oct · Session 4",
       title: "Networking and LinkedIn",
       venue: "VAMK, Vaasa University of Applied Sciences",
-      at: [63.10641, 21.59169],
+      at: [63.10800, 21.58900],
       people: ["Peter Hellström", "Mikaela Jussila"],
       happened:
         "Peter told the story of his own network, from a small town to ABB and a regional network of 1,200 companies, and how to make a LinkedIn profile searchable. Mikaela showed how she built her professional brand on LinkedIn and where she draws her boundaries.",
@@ -145,7 +140,7 @@ window.JOURNAL = {
         "Her yes and no list for networking: setting boundaries is part of the strategy."
       ],
       takeaways: [],
-      reflection: "",
+      reflection: "Peter's story showed me that a network is built long before you need it. He built his from a small town to ABB to 1,200 companies, partly because languages opened doors across borders. That gave me a different view of my own languages. They are not only something I lack in Finnish and Swedish, they are also bridges.\n\nTwo ideas I want to keep: make my profile searchable, and help other people become visible, not only myself. Mikaela's 'yes and no' list was a relief too. Networking does not mean connecting with everyone; setting boundaries is part of a good strategy.",
       prompt: "What did you change on your own LinkedIn after this session? Who would you add to your 'no' list?",
       photos: [
         { src: "photos/5592.jpg", alt: "Slide: languages opened a cross-border network" },
@@ -158,7 +153,6 @@ window.JOURNAL = {
     },
     {
       id: "session-5",
-      label: [10, -4], // where the number sits next to the map point (px)
       date: "2026-10-28",
       when: "Wed 28 Oct · Session 5",
       title: "Applying for a job in Finland",
@@ -177,7 +171,7 @@ window.JOURNAL = {
         "Avoid unnecessary applications. Add new skills and volunteer activities."
       ],
       takeaways: [],
-      reflection: "",
+      reflection: "Anna's own story, from farmland her family has had since the 1700s to several businesses, was a reminder that careers rarely follow one straight line. The advice I am using is very practical: not everyone is on LinkedIn, so choose the channel the sector actually uses, and sometimes a phone call is best.\n\nOn AI, I liked the balance: use it to prepare and to research employers, but open the source and check the claim, and do the same for companies. For my CV I want to think like the hiring manager, keep it short with bullets and measurable results, and stop sending applications that do not really fit.",
       prompt: "Which change did you make to your own CV or cover letter afterwards?",
       photos: [
         { src: "photos/5664.jpg", alt: "Slide introducing Anna Häggblom, entrepreneur and former AI adviser" },
@@ -190,12 +184,11 @@ window.JOURNAL = {
     },
     {
       id: "interview",
-      label: [10, 14], // where the number sits next to the map point (px)
       date: "2026-11-04",
       when: "Wed 4 Nov · 14:00–16:30",
       title: "VR job interview simulation",
       venue: "XR Laboratory, Åbo Akademi University",
-      at: [63.09795, 21.60185],
+      at: [63.09620, 21.60450],
       people: ["Åbo Akademi XR Lab"],
       happened:
         "In a VR headset I sat an AI-run job interview, then got a full feedback report. Afterwards we worked in a workshop on structuring answers with the STAR method.",
@@ -205,7 +198,7 @@ window.JOURNAL = {
         "To improve: when asked how I measured my leadership, I said projects finished and stakeholders were happy, but gave no concrete measure."
       ],
       takeaways: ["Use a concise situation–action–result structure, then state what I learned."],
-      reflection: "",
+      reflection: "Being interviewed by an AI in a VR headset was strange at first, but the feedback was more concrete than any I have had before. An overall score of 7.3 told me I am not starting from zero. My composure and knowledge scored highest, so I can stay calm and I know my material.\n\nThe weak point was clarity. My AI Hub story had too much background before I got to what I did and what happened, and when I was asked how I measured my leadership I talked about projects finishing and stakeholders being happy, without a number. That links straight back to Session 5's advice about measurable results. Next time I will answer in situation, action, result and lesson, and prepare one example with a real measure.",
       prompt: "How did it feel to be interviewed by an AI in VR? What would you answer now about measuring your leadership?",
       report: {
         overall: 7.3,
@@ -231,18 +224,17 @@ window.JOURNAL = {
     },
     {
       id: "coaching",
-      label: [-4, -12], // where the number sits next to the map point (px)
       date: "2026-11-05",
       when: "Thu 5 Nov · 12:15–14:45",
       title: "Group coaching",
       venue: "Åbo Akademi University",
-      at: [63.09885, 21.60085],
+      at: [63.10050, 21.59800],
       people: ["Anna Bertills, programme coach", "Guest professionals"],
       happened:
         "A small-group conversation (Group 5: Business) with the programme coach and professionals from different fields, about careers, industries and working life in Finland.",
       notes: [],
       takeaways: [],
-      reflection: "",
+      reflection: "The small group made it easy to ask the questions I would not ask in a full room. Hearing professionals talk about their own careers in business made working life in Finland feel more reachable and less like a closed system.",
       prompt: "Which professional did you talk to, and what was the one piece of advice you kept?",
       photos: []
     },
@@ -264,7 +256,7 @@ window.JOURNAL = {
         "Values: care for the environment, relaxed, exploring challenges, leading minds, dynamically different."
       ],
       takeaways: ["Be yourself. You do not have to be perfect."],
-      reflection: "",
+      reflection: "Visiting The Switch showed me a Vaasa company that sells mostly to Asia and the rest of Europe, with marine as its biggest area and a clear role in making shipping emission-free by 2050. It was interesting to compare with what I know from Danfoss, where we are also in drives and the energy transition.\n\nThe line I wrote down from Mette was the simplest: be yourself, you do not have to be perfect. After weeks of learning to polish my pitch, CV and LinkedIn, it was a good reminder that the goal is to be clear and honest, not flawless.",
       prompt: "How does The Switch compare with Danfoss, where you work? Could you see yourself there?",
       photos: []
     },
@@ -280,7 +272,7 @@ window.JOURNAL = {
         "This time I was on the other side. The group toured the factory, heard about Danfoss' products and recruitment from Riina, and I shared my own career journey as a trainee at Danfoss together with my colleagues Samuel and Nitesh.",
       notes: [],
       takeaways: [],
-      reflection: "",
+      reflection: "Danfoss was the stop where I changed sides. I started the programme as a participant learning how to get into Finnish working life, and by the end I was standing in front of the same group sharing my own path as a trainee, with my colleagues Samuel and Nitesh.\n\nIt made me realise how much the earlier sessions had become part of how I talk about myself: a clear story, honest about the turns along the way, and focused on what I can contribute. Helping host the visit with Anna Hakkari was also my own small version of Peter's advice: help other people become visible.",
       prompt: "What was it like to tell your story to the group you started the programme with? What did you want them to hear?",
       photos: []
     }

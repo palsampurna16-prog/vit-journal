@@ -23,74 +23,62 @@
   const map = L.map("map", { zoomControl: false, attributionControl: true, scrollWheelZoom: true });
   L.control.zoom({ position: "topright" }).addTo(map);
   L.control.scale({ metric: true, imperial: false, position: "bottomright" }).addTo(map);
-  L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
-    maxZoom: 17,
-    subdomains: "abc",
-    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · © <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'
+  // Plain base: land, water and streets only, no labels or terrain.
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+    maxZoom: 16,
+    attribution: "Base map © Esri, HERE, Garmin, © OpenStreetMap contributors"
   }).addTo(map);
 
   const route = stops.map((s) => s.at);
-  const allBounds = L.latLngBounds(route).pad(0.12);
-  L.polyline(route, { className: "route-ahead", interactive: false }).addTo(map);
+  const allBounds = L.latLngBounds(route).pad(0.08);
+  // City stops 1–8 fill the sheet; the two company visits sit 8 km south-east.
+  const cityBounds = L.latLngBounds(route.slice(0, 8)).pad(0.18);
+  L.polyline(route, { className: "route", interactive: false }).addTo(map);
   const done = L.polyline([], { className: "route-done", interactive: false }).addTo(map);
 
   function pointIcon(i) {
-    const [lx, ly] = stops[i].label || [10, -5];
-    const svg =
-      '<svg width="30" height="30" viewBox="-15 -15 30 30" aria-hidden="true">' +
-      '<circle class="ring" r="13"/>' +
-      '<path class="tri" d="M0 -9 L8 6 L-8 6 Z"/>' +
-      '<circle class="dot" cx="0" cy="1.5" r="1.8"/>' +
-      `<text class="num" x="${lx}" y="${ly}">${i + 1}</text></svg>`;
-    return L.divIcon({ className: "pt", html: svg, iconSize: [30, 30], iconAnchor: [15, 15] });
+    return L.divIcon({
+      className: "pt",
+      html: `<span class="pt-badge">${i + 1}</span>`,
+      iconSize: [32, 32],
+      iconAnchor: [16, 16]
+    });
   }
 
   const markers = stops.map((s, i) =>
     L.marker(s.at, { icon: pointIcon(i), title: `${i + 1}. ${s.title}`, keyboard: true, riseOnHover: true })
+      .bindTooltip(`${i + 1} · ${s.title}`, { direction: "top", offset: [0, -16], className: "pt-tip" })
       .on("click", () => go(i))
       .addTo(map)
   );
 
-  /* Graticule labels on the neatline, like a printed sheet edge */
-  function drawTicks() {
-    const box = document.querySelector(".ticks");
-    box.replaceChildren();
+  /* Off-sheet pointer to the company visits, shown while they are out of view */
+  const offSheet = el("button", { class: "off-sheet", type: "button", onclick: () => map.flyToBounds(allBounds, { duration: 1 }) },
+    el("b", {}, "9 · 10"), " The Switch & Danfoss, 8 km →");
+  document.querySelector(".neatline").append(offSheet);
+  map.on("moveend", () => {
     const b = map.getBounds();
-    const size = map.getSize();
-    const step = map.getZoom() >= 14 ? 1 / 60 : 2 / 60;
-    const fmt = (v, h) => {
-      const d = Math.floor(v);
-      const m = Math.round((v - d) * 60);
-      return `${d}°${String(m).padStart(2, "0")}′${h}`;
-    };
-    for (let lon = Math.ceil(b.getWest() / step) * step; lon < b.getEast(); lon += step) {
-      const x = map.latLngToContainerPoint([b.getCenter().lat, lon]).x + 5;
-      if (x > 40 && x < size.x - 40) box.append(el("span", { class: "tick top", style: `left:${x}px` }, fmt(lon, "E")));
-    }
-    for (let lat = Math.ceil(b.getSouth() / (step / 2)) * (step / 2); lat < b.getNorth(); lat += step / 2) {
-      const y = map.latLngToContainerPoint([lat, b.getCenter().lng]).y + 5;
-      if (y > 40 && y < size.y - 40) box.append(el("span", { class: "tick left", style: `top:${y}px` }, fmt(lat, "N")));
-    }
-  }
-  map.on("moveend zoomend resize", drawTicks);
-
-  /* Signature: the route inks itself up to the open stop */
-  function inkRoute(i) {
-    done.setLatLngs(route.slice(0, i + 1));
-    const path = done.getElement();
-    if (!path || i === 0 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const len = path.getTotalLength();
-    path.style.transition = "none";
-    path.style.strokeDasharray = `${len}`;
-    path.style.strokeDashoffset = `${len}`;
-    path.getBoundingClientRect();
-    path.style.transition = "stroke-dashoffset 1100ms cubic-bezier(0.16, 1, 0.3, 1)";
-    path.style.strokeDashoffset = "0";
-  }
-  map.on("zoomend", () => {
-    const p = done.getElement();
-    if (p) { p.style.transition = "none"; p.style.strokeDasharray = "none"; p.style.strokeDashoffset = "0"; }
+    offSheet.hidden = b.contains(stops[8].at) && b.contains(stops[9].at);
   });
+
+  /* Signature: the route turns red up to the open stop, segment by segment */
+  let inkRaf = 0;
+  function inkRoute(i) {
+    cancelAnimationFrame(inkRaf);
+    const pts = route.slice(0, i + 1);
+    if (i === 0 || matchMedia("(prefers-reduced-motion: reduce)").matches) { done.setLatLngs(pts); return; }
+    const from = L.latLng(route[i - 1]);
+    const to = L.latLng(route[i]);
+    const t0 = performance.now();
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / 900);
+      const e = 1 - Math.pow(1 - k, 4);
+      const head = L.latLng(from.lat + (to.lat - from.lat) * e, from.lng + (to.lng - from.lng) * e);
+      done.setLatLngs([...route.slice(0, i), head]);
+      if (k < 1) inkRaf = requestAnimationFrame(step);
+    };
+    inkRaf = requestAnimationFrame(step);
+  }
 
   function markState(i) {
     markers.forEach((m, k) => {
@@ -202,7 +190,7 @@
       legend.hidden = false;
       done.setLatLngs([]);
       markState(-1);
-      map.flyToBounds(allBounds, { duration: 0.9 });
+      map.flyToBounds(cityBounds, { duration: 0.9 });
       if (!fromHash) history.replaceState(null, "", location.pathname);
     } else {
       renderEntry(i);
@@ -211,7 +199,7 @@
       // replay the unfold
       entry.style.animation = "none"; entry.offsetHeight; entry.style.animation = "";
       markState(i);
-      map.flyTo(stops[i].at, 16, { duration: 1.1 });
+      map.flyTo(stops[i].at, 15, { duration: 1.1 });
       map.once("moveend", () => inkRoute(i));
       if (!fromHash) history.replaceState(null, "", "#" + stops[i].id);
       $("margin").scrollTop = 0;
@@ -244,8 +232,7 @@
 
   /* ---------- Start ---------- */
   map.invalidateSize();
-  map.fitBounds(allBounds);
-  drawTicks();
+  map.fitBounds(cityBounds);
   new ResizeObserver(() => map.invalidateSize()).observe($("map"));
   const start = fromHash();
   if (start >= 0) go(start, { fromHash: true });
