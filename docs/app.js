@@ -36,12 +36,18 @@
   L.polyline(route, { className: "route", interactive: false }).addTo(map);
   const done = L.polyline([], { className: "route-done", interactive: false }).addTo(map);
 
+  // The icon is anchored on the true location (a small dot); the number badge
+  // can sit a few pixels away (stop.nudge) with a thin leader line back to the dot.
   function pointIcon(i) {
+    const [dx, dy] = stops[i].nudge || [0, 0];
+    const leader = dx || dy
+      ? `<svg class="pt-leader" width="1" height="1" aria-hidden="true"><line x1="0" y1="0" x2="${dx}" y2="${dy}"/></svg>`
+      : "";
     return L.divIcon({
       className: "pt",
-      html: `<span class="pt-badge">${i + 1}</span>`,
-      iconSize: [32, 32],
-      iconAnchor: [16, 16]
+      html: `${leader}<span class="pt-dot"></span><span class="pt-badge" style="transform:translate(${dx}px,${dy}px)">${i + 1}</span>`,
+      iconSize: [0, 0],
+      iconAnchor: [0, 0]
     });
   }
 

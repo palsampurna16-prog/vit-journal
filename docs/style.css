@@ -63,20 +63,25 @@ a { color: var(--water); text-underline-offset: 3px; }
 .tb-meta { font: 600 0.8rem/1 var(--label); text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-2); }
 
 /* Map symbols */
-.pt { background: none; border: 0; }
+.pt { background: none; border: 0; position: relative; }
+.pt-dot { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--paper); }
+.pt-leader { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.pt-leader line { stroke: var(--ink); stroke-width: 1.5; }
 .pt-badge {
+  position: absolute; left: -16px; top: -16px;
   display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
   background: var(--paper); color: var(--ink); border: 2.5px solid var(--ink);
   font: 700 1.05rem/1 var(--label); font-variant-numeric: tabular-nums;
   box-shadow: 0 3px 8px -3px rgba(27, 26, 23, 0.45);
-  transition: background 250ms var(--ease), color 250ms var(--ease), transform 250ms var(--ease), box-shadow 250ms var(--ease);
+  transition: background 250ms var(--ease), color 250ms var(--ease), box-shadow 250ms var(--ease);
 }
-.pt:hover .pt-badge { transform: scale(1.12); }
+.pt:hover .pt-badge { background: var(--field); }
 .pt.visited .pt-badge { background: var(--ink); color: var(--paper); }
 .pt.active .pt-badge {
-  background: var(--red); border-color: var(--red); color: var(--paper); transform: scale(1.2);
+  background: var(--red); border-color: var(--red); color: var(--paper);
   box-shadow: 0 0 0 4px var(--paper), 0 0 0 6px var(--red), 0 6px 14px -4px rgba(200, 32, 43, 0.6);
 }
+.pt.active .pt-dot { background: var(--red); }
 .pt-tip {
   font: 600 0.9rem/1 var(--label); letter-spacing: 0.02em; color: var(--ink);
   background: var(--paper); border: 1.5px solid var(--ink); border-radius: 0; box-shadow: none; padding: 6px 9px;

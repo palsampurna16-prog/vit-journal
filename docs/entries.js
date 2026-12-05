@@ -5,7 +5,7 @@ window.JOURNAL = {
   subtitle: "Learning journal · Round 7 · Autumn 2026",
   author: "Sampurna Pal",
   intro:
-    "Ten stops across Vaasa between September and December: five competence sessions hosted by five different universities, a VR job interview, group coaching, and two company visits. One of them, at Danfoss, I helped host. Each point on the map opens what happened there, the notes I took on the day, and what I am taking with me.",
+    "Ten stops across Vaasa between September and December: five competence sessions, each held at a different university, a VR job interview, group coaching, and two company visits. One of them, at Danfoss, I helped host. Each point on the map opens what happened there, the notes I took on the day, and what I am taking with me.",
   closing: "Looking back, the programme gave me a vocabulary for things I was already living. I can now describe how I work (Influence and Steadiness), what I bring as someone with many interests, and how Finnish working life runs on trust and independence.\n\nThe most useful thing was the change from knowing advice to using it: a shorter, measurable CV, a pitch that starts with what I can contribute, answers built on situation, action and result, and a network I build before I need it. Ending the autumn by hosting a visit at Danfoss showed me how far I had come, from participant to someone others could learn from. That is the habit I want to keep: keep learning, and help the next person become visible.",
   stops: [
     {
@@ -35,7 +35,8 @@ window.JOURNAL = {
       when: "Wed 23 Sep · Session 1",
       title: "Know yourself",
       venue: "Åbo Akademi University, Academill",
-      at: [63.09841, 21.60137],
+      at: [63.09850, 21.60130],
+      nudge: [-32, 0], // moves only the number badge (px) so close stops stay readable
       people: ["Jan Kraufvelin, ÅA Career Services", "Melina Hermann, VIT Round 3 alumna"],
       happened:
         "Jan introduced personality assessments used in recruitment and career guidance and acted out the four Thomas PPA styles in a short piece of theatre. Melina spoke about well-being from her own path in Finland, and we designed a personal well-being toolkit in groups.",
@@ -68,6 +69,7 @@ window.JOURNAL = {
       title: "Working life culture in Finland",
       venue: "University of Vaasa",
       at: [63.10556, 21.59379],
+      nudge: [-14, 26], // moves only the number badge (px) so close stops stay readable
       people: ["Malin Wälitalo-Palo", "Md Yeasin Arafat, VIT alumnus"],
       happened:
         "Malin walked through Finnish history and the traits of Finnish workplaces, using Nokia's many reinventions as an example. Yeasin shared how he found his way into Finnish working life, and what employers look for.",
@@ -91,7 +93,8 @@ window.JOURNAL = {
       when: "Wed 7 Oct · Session 3",
       title: "Multipotentiality and self-pitch",
       venue: "Novia University of Applied Sciences",
-      at: [63.10380, 21.59980],
+      at: [63.10562, 21.59545],
+      nudge: [26, 6], // moves only the number badge (px) so close stops stay readable
       people: ["Kajsa From, Novia", "Reza Jalalian, VIT alumnus"],
       happened:
         "Kajsa introduced multipotentiality: people who thrive on variety rather than one true calling. We mapped our own mix of interests and skills, then built a self-pitch. Reza showed how a generalist sells that mix in a CV, from responsibility to achievement.",
@@ -126,7 +129,8 @@ window.JOURNAL = {
       when: "Wed 21 Oct · Session 4",
       title: "Networking and LinkedIn",
       venue: "VAMK, Vaasa University of Applied Sciences",
-      at: [63.10800, 21.58900],
+      at: [63.10641, 21.59169],
+      nudge: [-20, -24], // moves only the number badge (px) so close stops stay readable
       people: ["Peter Hellström", "Mikaela Jussila"],
       happened:
         "Peter told the story of his own network, from a small town to ABB and a regional network of 1,200 companies, and how to make a LinkedIn profile searchable. Mikaela showed how she built her professional brand on LinkedIn and where she draws her boundaries.",
@@ -158,6 +162,7 @@ window.JOURNAL = {
       title: "Applying for a job in Finland",
       venue: "Hanken School of Economics",
       at: [63.09891, 21.61257],
+      nudge: [0, 0], // moves only the number badge (px) so close stops stay readable
       people: ["Anna Häggblom, entrepreneur and AI adviser (Aveo)", "Reuben Odotei, VIT Round 1 alumnus"],
       happened:
         "Anna, who runs several businesses including AveoAI, AveoHub and her family farm, showed how to look beyond job adverts and use AI to understand employers. Reuben shared how he found a summer job and reviewed CVs and cover letters from the recruiter's side.",
@@ -188,7 +193,8 @@ window.JOURNAL = {
       when: "Wed 4 Nov · 14:00–16:30",
       title: "VR job interview simulation",
       venue: "XR Laboratory, Åbo Akademi University",
-      at: [63.09620, 21.60450],
+      at: [63.09850, 21.60130],
+      nudge: [0, 32], // moves only the number badge (px) so close stops stay readable
       people: ["Åbo Akademi XR Lab"],
       happened:
         "In a VR headset I sat an AI-run job interview, then got a full feedback report. Afterwards we worked in a workshop on structuring answers with the STAR method.",
@@ -228,7 +234,8 @@ window.JOURNAL = {
       when: "Thu 5 Nov · 12:15–14:45",
       title: "Group coaching",
       venue: "Åbo Akademi University",
-      at: [63.10050, 21.59800],
+      at: [63.09850, 21.60130],
+      nudge: [0, -32], // moves only the number badge (px) so close stops stay readable
       people: ["Anna Bertills, programme coach", "Guest professionals"],
       happened:
         "A small-group conversation (Group 5: Business) with the programme coach and professionals from different fields, about careers, industries and working life in Finland.",
@@ -244,7 +251,8 @@ window.JOURNAL = {
       when: "Tue 17 Nov · 14:00–16:00",
       title: "Company visit: The Switch",
       venue: "The Switch, Yrittäjänkatu 11",
-      at: [63.06427, 21.73542],
+      at: [63.06358, 21.73672],
+      nudge: [0, 0], // moves only the number badge (px) so close stops stay readable
       people: ["Mette Karlman, HR Business Partner"],
       happened:
         "Mette introduced The Switch, its products, culture and career paths, and what the recruiters look for in an application.",
@@ -266,7 +274,8 @@ window.JOURNAL = {
       when: "Dec 2026",
       title: "Company visit: Danfoss Drives, as a host",
       venue: "Danfoss Drives, Runsorintie 7",
-      at: [63.05082, 21.74976],
+      at: [63.06064, 21.74090],
+      nudge: [0, 0], // moves only the number badge (px) so close stops stay readable
       people: ["Anna Hakkari (host)", "Riina Suomela, recruitment", "Samuel Adams", "Nitesh Thapa"],
       happened:
         "This time I was on the other side. The group toured the factory, heard about Danfoss' products and recruitment from Riina, and I shared my own career journey as a trainee at Danfoss together with my colleagues Samuel and Nitesh.",
