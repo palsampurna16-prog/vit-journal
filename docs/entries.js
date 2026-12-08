@@ -236,12 +236,12 @@ window.JOURNAL = {
       venue: "Åbo Akademi University",
       at: [63.09850, 21.60130],
       nudge: [0, -32], // moves only the number badge (px) so close stops stay readable
-      people: ["Anna Bertills, programme coach", "Stefan Damlin, Managing Director, Vaasan Sähkö Oy (previously about 20 years at Wärtsilä)"],
+      people: ["Anna Bertills, programme coach", "Stefan Damlin, CEO, Vaasan Sähkö Oy (previously about 20 years at Wärtsilä)"],
       happened:
-        "A small-group conversation (Group 5: Business) with our programme coach Anna Bertills and one guest, Stefan Damlin, Managing Director of Vaasan Sähkö, who spent around 20 years at Wärtsilä before that, about careers, industries and working life in Finland.",
+        "A small-group conversation (Group 5: Business) with our programme coach Anna Bertills and one guest, Stefan Damlin, CEO of Vaasan Sähkö, who spent around 20 years at Wärtsilä before that, about careers, industries and working life in Finland.",
       notes: [],
       takeaways: [],
-      reflection: "The small group made it easy to ask the questions I would not ask in a full room. Sitting at the same table as the managing director of Vaasan Sähkö, the energy company where Mikaela from Session 4 works, made the Vaasa energy cluster feel much closer. Hearing someone at that level talk openly about his own career made working life in Finland feel more reachable and less like a closed system.",
+      reflection: "The small group made it easy to ask the questions I would not ask in a full room. Sitting at the same table as the CEO of Vaasan Sähkö, the energy company where Mikaela from Session 4 works, made the Vaasa energy cluster feel much closer. Hearing someone at that level talk openly about his own career made working life in Finland feel more reachable and less like a closed system.",
       prompt: "Which professional did you talk to, and what was the one piece of advice you kept?",
       photos: []
     },
