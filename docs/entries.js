@@ -276,7 +276,7 @@ window.JOURNAL = {
       venue: "Danfoss Drives, Runsorintie 7",
       at: [63.06064, 21.74090],
       nudge: [0, 0], // moves only the number badge (px) so close stops stay readable
-      people: ["Anna Hakkari (host)", "Riina Suomela, recruitment", "Samuel Adams", "Nitesh Thapa"],
+      people: ["Hosts: Anna Hakkari and Sampurna Pal (me)", "Riina Suomela, recruitment", "Samuel Adams", "Nitesh Thapa"],
       happened:
         "This time I was on the other side. The group toured the factory, heard about Danfoss' products and recruitment from Riina, and I shared my own career journey as a trainee at Danfoss together with my colleagues Samuel and Nitesh.",
       notes: [],
